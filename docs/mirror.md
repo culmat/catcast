@@ -11,10 +11,11 @@ animation.
 ```bash
 # Outside: install and start a mirror. It picks a random 20-character name,
 # prints it, and shows it on its about page (F1) as text and QR code. The
-# name is also in ~/.config/catcast/mirror.name (%APPDATA%\catcast on
-# Windows). --mirror is remembered: a plain `catstage` stays a mirror until
+# name is also in mirror.name in the stage's config dir (~/.config/catcast
+# on Linux, ~/Library/Application Support/catcast on macOS, %APPDATA%\catcast
+# on Windows). --mirror is remembered: a plain `catstage` stays a mirror until
 # `--no-mirror`.
-catstage.exe --install-autostart --start --socks wss://.../r/<room>-relay --mirror
+catstage --install-autostart --start --socks wss://.../r/<room>-relay --mirror
 
 # Laptop: register both stages, then pair them.
 catc stage add lobby-relay

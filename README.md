@@ -3,10 +3,10 @@
 <img src="CastCast_logo_plain.svg" alt="CatCast logo" width="107" align="right" hspace="17">
 
 A tiny digital signage stack for places where you can't install software as
-admin. Three pieces:
+admin. The pieces:
 
-- **catstage** — fullscreen viewer (Tauri / WebView2). Drop the EXE on a
-  machine, point it at a broker, walk away.
+- **catstage** — fullscreen viewer (Tauri / WebView2 / WebKit). Drop the
+  binary on a machine, point it at a broker, walk away.
 - **catsocks** — dumb WebSocket relay. Runs on Cloudflare Workers' free
   tier. Sees only opaque ciphertext.
 - **catc** — the CLI. Drives one or many stages from your laptop.
@@ -21,9 +21,9 @@ state survives reboots and broker outages.
 
 ## Status
 
-Early. v1 targets Windows x64 only — macOS / Linux / ARM distribution
-may follow. The first install of a stage is a manual EXE drop; after
-that `catc stage update` pushes a release to running stages: each one
+Early. Every release ships for Windows x64, Linux x64 and macOS on Apple
+Silicon. You install a stage by hand once ([Install](#install)). After
+that, `catc stage update` pushes a release to running stages: each one
 downloads the asset (through catproxy's `/b64/` route as text, so a
 content-sniffing corporate proxy never sees an executable), verifies the
 SHA-256 **and an Ed25519 release signature**, swaps the binary in beside
@@ -32,7 +32,22 @@ as `.old` for one generation. For kiosks whose proxy blocks the download
 outright, `catc stage update --stream` pushes the verified binary over
 the encrypted broker instead. `catc self-update` updates the CLI the same
 way. Nothing updates on its own — there is no periodic check, by design.
-WSL/Linux is the recommended dev path.
+
+## Install
+
+`catc` goes on the machine you drive stages from, and `catstage` on each
+screen. Each is a single file, with no installer and no admin rights.
+
+| Platform              | Guide                                        |
+| --------------------- | -------------------------------------------- |
+| macOS (Apple Silicon) | [docs/install/macos.md](docs/install/macos.md) |
+| Windows x64           | [docs/install/windows.md](docs/install/windows.md) |
+| Linux x64             | [docs/install/linux.md](docs/install/linux.md) |
+
+Each guide has a block to paste into a terminal. It downloads the
+[latest release](https://github.com/baloise/catcast/releases/latest), checks
+its SHA-256 and puts the binary on your `PATH`. To build from source, see
+[CONTRIBUTING.md](CONTRIBUTING.md#local-development).
 
 ## Quick start
 
@@ -41,13 +56,13 @@ WSL/Linux is the recommended dev path.
 cd crates/catsocks && wrangler deploy
 # -> wss://catsocks.<your-acct>.workers.dev/r/<your-room>
 
-# 2. On each stage machine
-catstage.exe --install-autostart --start --socks wss://.../r/<room> --name kitchen --screen 2
+# 2. On each stage machine (install catstage first, see Install above)
+catstage --install-autostart --start --socks wss://.../r/<room> --name kitchen --screen 2
 # --install-autostart only installs for the next login; --start also starts it now.
 # Optional: --screen is 1-based. If unavailable, catstage falls back to primary monitor.
 # --socks is remembered: later starts can be plain `catstage.exe`.
 
-# 3. On your laptop
+# 3. On your laptop (install catc first, see Install above)
 catc init --socks wss://.../r/<room>
 catc stage add kitchen        # the name shows on the stage's catcast://about page
 catc config edit --name kitchen # download, $EDITOR, diff, push

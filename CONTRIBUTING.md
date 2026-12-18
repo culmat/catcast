@@ -73,12 +73,13 @@ in `Cargo.toml`. Drop the patch once upstream exposes the option through
 CatCast is a Rust workspace; `cargo build --workspace` from the repo root
 should be the only thing you need. Tests run with `cargo test --workspace`.
 
-**Linux / WSL is the recommended dev path** even though v1 ships
-Windows-only binaries. Inner-loop on Linux for fast iteration, then push a
-tag — GitHub Actions builds and publishes `catstage.exe` and `catc.exe` from
-`windows-latest` (see `.github/workflows/release.yml`). CI also runs on
-`ubuntu-latest` and `windows-latest` in parallel so you'll catch
-platform-specific breakage before it lands.
+**Linux / WSL is the recommended dev path**, though macOS works too.
+Inner-loop locally for fast iteration, then push a tag — GitHub Actions
+builds and publishes `catstage` and `catc` for Windows x64, Linux x64 and
+macOS arm64 (see `.github/workflows/release.yml`). CI runs on Ubuntu,
+Windows and macOS in parallel so you'll catch platform-specific breakage
+before it lands. Installing the released binaries is covered per platform
+in [docs/install/](docs/install/).
 
 Linux dev needs the WebKitGTK toolchain so catstage's Tauri shell can
 build:
